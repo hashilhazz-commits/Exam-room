@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Exam Room</title>
+  <style>
+    body {
+      background-color: lightyellow;
+      font-family: sans-serif;
+      text-align: center;
+    }
+    h1 {
+      color: purple;
+    }
+    .card {
+      background-color: white;
+      border-radius: 15px;
+      padding: 30px;
+      margin: 20px;
+    }
+
+input {
+      font-size: 20px;
+      padding: 10px;
+      width: 80%;
+    }
+    button {
+      font-size: 20px;
+      padding: 10px 30px;
+      margin-top: 15px;
+      background-color: purple;
+      color: white;
+      border: none;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Find Your Examination Room</h1>
+  <div class="card">
+    <p>Enter your registration number</p>
+ <input type="text" id="regno" placeholder="Ex: 1001">
+   <button onclick="findRoom()">Search</button>
+<p id="result"></p>
+  </div>
+  <p>Made by Hashil</p>
+  <script>
+function findRoom() {
+  var number = document.getElementById("regno").value.trim();
+
+  if (number === "") {
+    document.getElementById("result").innerHTML = "Please enter your number";
+    return;
+  }
+
+var rooms = {
+    "1001": "Room 5",
+    "1002": "Room 5",
+    "1003": "Room 7",
+    "1004": "Room 7",
+    "1005": "Room 8"
+  };
+
+  if (rooms[number]) {
+    document.getElementById("result").innerHTML = "Your room: " + rooms[number];
+  } else {
+    document.getElementById("result").innerHTML = "Number not found";
+  }
+}
+</script>
+</body>
+</html>
